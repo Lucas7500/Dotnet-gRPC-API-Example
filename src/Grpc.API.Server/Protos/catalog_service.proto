@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+option csharp_namespace = "Grpc.API.Server";
+
+package grpc.api.example.catalogservice.v1;
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/Empty.proto";
+
+service CatalogService {
+	rpc ListBooks (google.protobuf.Empty) returns (stream Book);
+	rpc GetBook (GetBookRequest) returns (Book);
+}
+
+message	GetBookRequest {
+	int32 id = 1;
+}
+
+message Book {
+	int32 id = 1;
+	string title = 2;
+	Author author = 3;
+	string description = 4;
+	double price = 5;
+}
+
+message Author {
+	int32 id = 1;
+	string name = 2;
+	google.protobuf.Timestamp birth_date = 3;
+}
